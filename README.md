@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🛒 Easy Buy - Minimalist E-commerce Platform
 
-## Getting Started
+**Easy Buy** is a clean, minimalist web application built with **Next.js 14** and **Express.js**. It focuses on providing a streamlined experience for browsing items and managing collections with a sleek black-and-white aesthetic.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Getting Started
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Prerequisites
+- Node.js (v18 or higher)
+- MongoDB account (for database)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Installation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/easy-buy.git](https://github.com/your-username/easy-buy.git)
+   cd easy-buy
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+2. **Frontend Setup:**
+# From the root folder
+npm install
+npm run dev   
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Backend Setup:**
 
-## Deploy on Vercel
+Navigate to your server folder.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Install dependencies: npm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Create a .env file and add your MONGODB_URI.
+
+Start the server: node index.js (or nodemon index.js)
+
+
+
+✨ Implemented Features
+
+1. Minimalist Landing Page
+A professionally designed 7-section landing page that includes:
+
+Hero & About: Brand story and mission.
+
+Features & Stats: Highlighted services and business achievements.
+
+Product Preview: A glimpse of available items.
+
+Newsletter & Contact: Engagement and location info.
+
+2. Mock Authentication (Cookie-Based)
+Secure hardcoded login system using user@gmail.com and 123456.
+
+Credentials are stored in Browser Cookies for persistence.
+
+Middleware Protection: Unauthenticated users are automatically redirected to /login if they try to access the /add-item route.
+
+3. Dynamic Item Listing
+Fetches real-time data from an Express.js API.
+
+Each item card displays properties such as Name, Description, Price, and Image.
+
+Clean grid layout using Tailwind CSS.
+
+4. Protected Product Management
+A dedicated Add Item page accessible only to logged-in users.
+
+Functional form that sends a POST request to the backend to store data in MongoDB.
+
+Automatic redirect to the Item List page upon successful submission.
+
+5. Global Toast Notifications
+Integrated React-Toastify for user feedback.
+
+Includes a smart Global Toast Handler that displays messages across page redirects (e.g., showing "Login Successful" after redirecting to the items page).
+
+🛠️ Tech Stack
+Frontend: Next.js (App Router), Tailwind CSS, Lucide React (Icons).
+
+Backend: Node.js, Express.js.
+
+Database: MongoDB.
+
+State/Auth: Cookie-based auth with Next.js Middleware.
