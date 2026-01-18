@@ -12,7 +12,11 @@ const Items = () => {
 		const fetchItems = async () => {
 			try {
 				const response = await axiosSecure.get("/items");
-				setItems(response.data);
+				setItems(
+					Array.isArray(response.data)
+						? response.data
+						: response.data.items || [],
+				);
 				setLoading(false);
 			} catch (error) {
 				console.error("Error Fetching Items", error);
@@ -31,7 +35,7 @@ const Items = () => {
 			</h2>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-				{items.map(item => (
+				{items?.map(item => (
 					<div
 						key={item._id}
 						className="border p-4 rounded-xl shadow-sm bg-slate-50"
